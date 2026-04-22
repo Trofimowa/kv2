@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="msapplication-tap-highlight" content="no">
+    <title>Квартира на сутки в Пинске | Уютное жильё</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="kv2.css">
+</head>
+<body>
+    <main class="container">
+        <div class="hero">
+            <h1>🏠 Квартира на сутки в Пинске</h1>
+
+            <div class="address-bar">
+                <div class="address-wrapper">
+                    <div class="address" id="clickableAddress">
+                        <span> ул. Брестская, 114</span>  
+                    </div>
+                </div>
+                <a href="tel:+375297761740" class="call-button">
+                    📞 Позвонить
+                </a>
+            </div>
+        </div>
+
+        <div class="gallery" id="galleryContainer"></div>
+
+        <div class="sights-section">
+            <div class="sights-title">
+                Всё рядом!
+            </div>
+            <div class="sights-sub">
+            </div>
+            <div class="sights-grid">
+                <div class="sight-card">
+                    <img class="sight-img" src="images/santa-v-pinaparke_12x8.jpg" alt="Пина Парк" loading="lazy">
+                    <div class="sight-info">
+                        <h3>🛍️ ТРЦ Пина Парк</h3>
+                        <p>Место, где хочется задержаться. 120 магазинов, фудкорт, VR-парк и мрогое другое </p>
+                        <span class="sight-distance">🚶 10 минут</span>
+                    </div>
+                </div>
+                <div class="sight-card">
+                    <img class="sight-img" src="images/87754bc780a77343ade5833d2cdca867.jpg" alt="Парк Жемчужный" loading="lazy">
+                    <div class="sight-info">
+                        <h3>🌲 Парк жемчужный</h3>
+                        <p>Оздоровительный комплекс на берегу Пины. Идеальное место для спокойного отдыха и оздоровления на природе. </p>
+                        <span class="sight-distance">🚶 20 минут</span>
+                    </div>
+                </div>
+                <div class="sight-card">
+                    <img class="sight-img" src="images/maxresdefault.jpg" alt="Железнодорожный вокзал" loading="lazy">
+                    <div class="sight-info">
+                        <h3>⛪ Железнодорожный вокзал</h3>
+                        <p>Это не просто транспортный узел, а настоящая архитектурная жемчужина и гордость города, которая встречает всех гостей.</p>
+                        <span class="sight-distance">🚶 20 минут</span>
+                    </div>
+                </div>
+                <div class="sight-card">
+                    <img class="sight-img" src="images/photo_2026-04-22_18-44-18.jpg" alt="Савушкин" loading="lazy">
+                    <div class="sight-info">
+                        <h3>ОАО Савушкин продукт</h3>
+                        <p>Савушкин — это утренний ритуал, который не надоедает. Молоко, творог, сыр — всё как в лучших воспоминаниях.</p>
+                        <span class="sight-distance">🚶 15 минут</span>
+                    </div>
+                </div>
+                <!--<div class="sight-card">
+                    <img class="sight-img" src="images/eda-burger-gomel-skidka-garripotter-mainpic.jpg" alt="Бургерная МУМО" loading="lazy">
+                    <div class="sight-info">
+                        <h3>🍔 Бургерная «Мумо»</h3>
+                        <p>Самый популярный бургерный в городе. Пицца, стейки, гриль-крылья. В историческом здании.</p>
+                        <span class="sight-distance">🚶 7 минут</span>
+                    </div>
+                </div>-->
+            </div>
+        </div>
+
+        <div class="info-footer">
+            <p>📍 г. Пинск, ул. Брестская 114 <br>
+            📩 Связь по телефону / мессенджеры</p>
+            Светлана<br>
+            Viber: +375 (44) 776-17-40<br>
+            Telegram: +375 (29) 368-31-19<br>
+            УНП BA5037461
+        </div>
+    </main>
+
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" id="closeLightboxBtn">&times;</span>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="увеличенное фото">
+    </div>
+
+    <script>
+        (function() {
+            const photosData = [
+                { url: "images/photo_1_2026-04-22_17-39-26.jpg", caption: "Просторная гостиная" },
+                { url: "images/photo_3_2026-04-22_17-39-26.jpg", caption: "Цветное освещение" },
+                { url: "images/photo_1_2026-04-22_17-40-08.jpg", caption: "Многоместная спальня" },
+                { url: "images/photo_2026-04-22_17-54-44.jpg", caption: "Компактное зеркало" },
+                { url: "images/photo_2_2026-04-22_17-39-26.jpg", caption: "Современная кухня" },
+                { url: "images/photo_6_2026-04-22_17-39-26.jpg", caption: "Обеденная зона" },
+                { url: "images/photo_5_2026-04-22_17-39-26.jpg", caption: "Широкий коридор" },
+                { url: "images/photo_8_2026-04-22_17-39-26.jpg", caption: "Стиральная машинка"},
+                { url: "images/photo_9_2026-04-22_17-39-26.jpg", caption: "Удобная ванная" },
+                { url: "images/photo_7_2026-04-22_17-39-26.jpg", caption: "Раздельный санузел" },
+                { url: "images/photo_5_2026-04-22_17-40-08.jpg", caption: "Вид из окна" },
+                { url: "images/photo_2_2026-04-22_17-40-08.jpg", caption: "Ухоженный двор" }
+            ];
+
+            const galleryContainer = document.getElementById('galleryContainer');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const closeBtn = document.getElementById('closeLightboxBtn');
+
+            function renderGallery() {
+                if (!galleryContainer) return;
+                galleryContainer.innerHTML = '';
+                photosData.forEach((photo, idx) => {
+                    const card = document.createElement('div');
+                    card.className = 'photo-card';
+                    card.style.animationDelay = `${idx * 0.03}s`;
+                    
+                    const img = document.createElement('img');
+                    img.src = photo.url;
+                    img.alt = photo.caption;
+                    img.loading = 'lazy';
+                    
+                    const captionDiv = document.createElement('div');
+                    captionDiv.className = 'photo-caption';
+                    captionDiv.textContent = photo.caption;
+                    
+                    card.appendChild(img);
+                    card.appendChild(captionDiv);
+                    
+                    card.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openLightbox(photo.url, photo.caption);
+                    });
+                    
+                    galleryContainer.appendChild(card);
+                });
+            }
+
+            function openLightbox(imgUrl, altText) {
+                if (lightbox && lightboxImg) {
+                    lightboxImg.src = imgUrl;
+                    lightboxImg.alt = altText;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+
+            function closeLightbox() {
+                if (lightbox) {
+                    lightbox.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            }
+
+            if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+            if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox?.classList.contains('active')) closeLightbox(); });
+
+            renderGallery();
+
+            const addressBlock = document.getElementById('clickableAddress');
+            if (addressBlock) {
+                addressBlock.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const fullAddress = encodeURIComponent("Беларусь, Брестская область, Пинск, улица Брестская, 114");
+                    const mapsUrl = `https://yandex.ru/maps/?text=${fullAddress}&z=17&l=map`;
+                    window.open(mapsUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
+
+            const wrapper = document.querySelector('.address-wrapper');
+            if (wrapper && !wrapper.hasAttribute('data-map-listener')) {
+                wrapper.setAttribute('data-map-listener', 'true');
+                wrapper.style.cursor = 'pointer';
+                wrapper.addEventListener('click', (e) => {
+                    if (e.target.closest('.address')) return;
+                    const fullAddress = encodeURIComponent("Беларусь, Пинск, улица Брестская, 114");
+                    window.open(`https://yandex.ru/maps/?text=${fullAddress}&z=17`, '_blank');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
